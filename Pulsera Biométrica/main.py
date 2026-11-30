@@ -443,12 +443,14 @@ def main():
                         print(str(sensor.id) + "-" + sensor.model)
                     sensor_adder = input("Would you like to stop now or keep adding sensors? Type\"yes\" to stop.\n")
                     if sensor_adder.lower() == "yes":
-                        user.add_device(new_device.id)
-                        devices.append(new_device)
                         new_device.add()
+                        devices.append(new_device)
                         user.add_device(new_device.id)
-                        for sensor in new_device.sensors:
-                            new_device.add_sensor(sensor.id, sensor.model, sensor.type)
+                        for sensor in sensors:
+                            try:
+                                new_device.add_sensor(sensor.id, sensor.model, sensor.type)
+                            except:
+                                pass
                         if platform.system() == "Windows":
                             subprocess.run(["cls"], shell=True)
                         else:
