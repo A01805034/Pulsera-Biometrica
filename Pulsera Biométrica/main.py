@@ -433,6 +433,7 @@ def main():
             device_id = int(input("What's the device ID?\n"))
             model = input("What's your device model?\n")
             new_device = dv.Device(device_id, model)
+            sensors = []
             while True:
                 sensor_adder = input("Would you like to add a sensor? Type\"yes\" to add, anything else to stop adding.\n")
                 if sensor_adder.lower() == "yes":
@@ -447,8 +448,8 @@ def main():
                     sensor_adder = input("Would you like to stop now or keep adding sensors? Type\"yes\" to stop.\n")
                     if sensor_adder.lower() == "yes":
                         new_device.add()
-                        devices.append(new_device)
                         user.add_device(new_device.id)
+                        devices.append(new_device)
                         for sensor in sensors:
                             try:
                                 new_device.add_sensor(sensor.id, sensor.model, sensor.type)
@@ -468,6 +469,7 @@ def main():
             try:
                 old_device = int(input("Type the ID of the device you wish to remove, or type any non-numeric character to abort.\n"))
                 user.remove_device(old_device)
+                devices = get_devices(user)
                 if platform.system() == "Windows":
                     subprocess.run(["cls"], shell=True)
                 else:
