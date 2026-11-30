@@ -45,7 +45,8 @@ class User:
             val = (self.name, self.country, self.address, self.birthday, self.password, self.username)
             return self.database(sql, *val)
         except:
-            return print("Database Not Updated!")
+            print("Database Not Updated!")
+            return False
 
     def link(self, other: str):
         if(self.username == other):
@@ -83,7 +84,8 @@ class User:
             var = (new_username, self.username)
             self.database(sql, *var)
         except:
-            return print("Error: This Username Already Exists!")
+            print("Error: This Username Already Exists!")
+            return False
         self.username = new_username
         string = self.username + new_password
         self.password = hsh.sha256(string.encode()).hexdigest()

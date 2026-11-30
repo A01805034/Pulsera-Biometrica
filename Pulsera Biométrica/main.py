@@ -172,7 +172,8 @@ def main():
                       "\"live data\": Visualize live data from your sensor\n"
                       "\"add device\": Link a device to your account\n"
                       "\"remove device\": Remove a device to your account\n"
-                      "\"trust \": Link this account with a trusted contact\n")
+                      "\"trust \": Link this account with a trusted contact\n"
+                      "\"modify account\": Modify this account. Useful to add or change data.\n")
 
         elif command == "log out" and has_logged_in:
             user = None
@@ -186,7 +187,7 @@ def main():
             else:
                 subprocess.run(["clear"], shell=True)
 
-        elif command == "create account" and not has_logged_in:
+        elif (command == "create account" and not has_logged_in) or (command == "modify account" and has_logged_in):
             username = input("Provide the username: ")
             name = input("Provide a name: ")
             country = input("Give your country's international short name: ")
@@ -239,24 +240,45 @@ def main():
                     contacts.append(other)
                 else:
                     print("Please type a valid command.")
-            user = us.User(username, name, country, address, year, month, day, password, phones = phones, emails = emails, events = events)
-            if user.add() == False:
-                continue
-            else:
-                user.add_emails()
-                user.add_events()
-                user.add_phones()
-                if role and jobId:
-                    user.add_contact(role, jobId)
-                for dvc in devices:
-                    user.add_device(dvc)
-                for contact in contacts:
-                    user.link(contact)
-                if platform.system() == "Windows":
-                    subprocess.run(["cls"], shell=True)
+            if not has_logged_in:
+                user = us.User(username, name, country, address, year, month, day, password, phones = phones, emails = emails, events = events)
+                if user.add() == False:
+                    continue
                 else:
-                    subprocess.run(["clear"], shell=True)
-                print("Account succesfully created! To log in, run the corresponding command.")
+                    user.add_emails()
+                    user.add_events()
+                    user.add_phones()
+                    if role and jobId:
+                        user.add_contact(role, jobId)
+                    for dvc in devices:
+                        user.add_device(dvc)
+                    for contact in contacts:
+                        user.link(contact)
+                    if platform.system() == "Windows":
+                        subprocess.run(["cls"], shell=True)
+                    else:
+                        subprocess.run(["clear"], shell=True)
+                    print("Account succesfully created! To log in, run the corresponding command.")
+            else:
+                if user.change_credentials(username, password) == False:
+                    continue
+                else:
+                    user = us.User(username, name, country, address, year, month, day, password, phones = phones, emails = emails, events = events)
+                    user.update()
+                    user.add_emails()
+                    user.add_events()
+                    user.add_phones()
+                    if role and jobId:
+                        user.add_contact(role, jobId)
+                    for dvc in devices:
+                        user.add_device(dvc)
+                    for contact in contacts:
+                        user.link(contact)
+                    if platform.system() == "Windows":
+                        subprocess.run(["cls"], shell=True)
+                    else:
+                        subprocess.run(["clear"], shell=True)
+                    print("Account succesfully modified!")
 
         elif command == "visualize" and has_logged_in:
             if len(user.get_contacts()) >= 1:
