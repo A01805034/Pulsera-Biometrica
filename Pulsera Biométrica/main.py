@@ -84,12 +84,15 @@ def get_biometrics(user : us.User):
     user_biometrics["acceleration"] = []
     user_biometrics["rotation"] = []
     for device in devices:
-        biometrics = device.get_biometrics(user.username)
-        user_biometrics["cardiacFrequency"] += biometrics["cardiacFrequency"]
-        user_biometrics["oximetry"] += biometrics["oximetry"]
-        user_biometrics["temperature"] += biometrics["temperature"]
-        user_biometrics["acceleration"] += biometrics["acceleration"]
-        user_biometrics["rotation"] += biometrics["rotation"]
+        try:
+            biometrics = device.get_biometrics(user.username)
+            user_biometrics["cardiacFrequency"] += biometrics["cardiacFrequency"]
+            user_biometrics["oximetry"] += biometrics["oximetry"]
+            user_biometrics["temperature"] += biometrics["temperature"]
+            user_biometrics["acceleration"] += biometrics["acceleration"]
+            user_biometrics["rotation"] += biometrics["rotation"]
+        except:
+            pass
     user_biometrics["cardiacFrequency"].sort(key = sort_biometrics)
     user_biometrics["oximetry"].sort(key = sort_biometrics)
     user_biometrics["temperature"].sort(key = sort_biometrics)
