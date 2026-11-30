@@ -446,7 +446,7 @@ def main():
                         user.add_device(new_device.id)
                         devices.append(new_device)
                         new_device.add()
-                        user.add_device(new_device)
+                        user.add_device(new_device.id)
                         for sensor in new_device.sensors:
                             new_device.add_sensor(sensor.id, sensor.model, sensor.type)
                         if platform.system() == "Windows":
