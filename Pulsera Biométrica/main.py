@@ -436,15 +436,17 @@ def main():
                     sensor_id = int(input("What's the sensor id?"))
                     sensor_model = input("What's the sensor model?")
                     sensor_type = input("Please type the type of data your sensor gives as your manual indicates:")
-                    new_device.add_sensor(sensor_id, sensor_model, sensor_type)
+                    sensors.append(new_device.Sensor(sensor_id, sensor_model, sensor_type))
                 else:
                     print("Current Sensors Added: ")
-                    for sensor in new_device.sensors:
+                    for sensor in sensors:
                         print(str(sensor.id) + "-" + sensor.model)
                     sensor_adder = input("Would you like to stop now or keep adding sensors? Type\"yes\" to stop.\n")
                     if sensor_adder.lower() == "yes":
                         user.add_device(new_device.id)
                         devices.append(new_device)
+                        for sensor in new_device.sensors:
+                            new_device.add_sensor(sensor.id, sensor.model, sensor.type)
                         if platform.system() == "Windows":
                             subprocess.run(["cls"], shell=True)
                         else:
