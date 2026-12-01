@@ -494,6 +494,7 @@ def main():
             print("Current contacts:")
             for index, contact in enumerate(user.get_contacts()):
                 print(str(index) + " - " + contact[0])
+            contact_selection = int(input("Please enter the number associated with the username you wish to view."))
             try:
                 for event in database("SELECT descripcion FROM antecedentes WHERE username = %s ORDER BY descripcion ASC", user.get_contacts()[contact_selection][0]):
                     print(event[0])
