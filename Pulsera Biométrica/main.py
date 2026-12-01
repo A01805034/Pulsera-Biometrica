@@ -489,7 +489,9 @@ def main():
 
         elif command == "get events" and has_logged_in:
             if len(user.get_contacts()) == 0:
-                print("You don't have any contacts right now. Please ask them to link their account to yours.")
+                print("You don't have any contacts right now. Please ask them to link their account to yours. Showing your own events.")
+                for event in database("SELECT descripcion FROM antecedentes WHERE username = %s ORDER BY descripcion ASC", user.username):
+                    print(event[0])
                 continue
             print("Current contacts:")
             for index, contact in enumerate(user.get_contacts()):
