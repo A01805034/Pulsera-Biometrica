@@ -176,7 +176,8 @@ def main():
                       "\"add device\": Link a device to your account\n"
                       "\"remove device\": Remove a device to your account\n"
                       "\"trust \": Link this account with a trusted contact\n"
-                      "\"modify account\": Modify this account. Useful to add or change data.\n")
+                      "\"modify account\": Modify this account. Useful to add or change data.\n"
+                      "\"get events\": Display the past events of a contact linked with this account\n")
 
         elif command == "log out" and has_logged_in:
             user = None
@@ -485,6 +486,17 @@ def main():
         elif command == "trust" and has_logged_in:
             contact_username = input("Enter the username of the contact you wish to link this account with.")
             user.link(contact_username)
+
+        elif command == "get events" and has_logged_in:
+            if len(user.get_contacts()) == 0:
+                print("You don't have any contacts right now. Please ask them to link their account to yours.")
+                continue
+            print("Current contacts:")
+            for index, contact in enumerate(user.get_contacts()):
+                print(str(index) + " - " + contact[0])
+            contact_selection = int(input("Please enter the number associated with the username you wish to view."))
+            for event in database("SELECT descripcion FROM antecedentes WHERE username = %s ORDER BY descripcion ASC", user.get_contacts()[contact_selection][0]):
+                print(event[0])
         
         else:
             print("Please enter a valid command.\n")
