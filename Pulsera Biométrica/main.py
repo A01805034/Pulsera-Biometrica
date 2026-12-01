@@ -292,7 +292,7 @@ def main():
                 user_selection = input()
                 is_valid = False
                 for contact in user.get_contacts():
-                    if user_selection == contact or user_selection == user.username:
+                    if user_selection == contact[0] or user_selection == user.username:
                         is_valid = True
                 if not is_valid:
                     print("Error: Invalid User!\nReturned to Main Menu.")
