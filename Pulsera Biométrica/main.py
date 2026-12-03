@@ -324,20 +324,24 @@ def main():
                         print(database("SELECT MAX(frecuenciaCardiaca) AS max_value, MIN(frecuenciaCardiaca) AS min_value, AVG(frecuenciaCardiaca) AS avg_value FROM frecuenciascardiacas NATURAL JOIN biometrico WHERE username = %s",
                         contact.username)[0],"= (maximum, minimum, average)")
                 else:
-                    year = int(input("Please type the lower bound year: "))
-                    month = int(input("Please type the lower bound month: "))
-                    day = int(input("Please type the lower bound day: "))
-                    hour = int(input("Please type the lower bound hour: "))
-                    minute = int(input("Please type the lower bound minute: "))
-                    second = int(input("Please type the lower bound second: "))
-                    lower_bound = dt.datetime(year, month, day, hour, minute, second)
-                    year = int(input("Please type the upper bound year: "))
-                    month = int(input("Please type the upper bound month: "))
-                    day = int(input("Please type the upper bound day: "))
-                    hour = int(input("Please type the upper bound hour: "))
-                    minute = int(input("Please type the upper bound minute: "))
-                    second = int(input("Please type the upper bound second: "))
-                    upper_bound = dt.datetime(year, month, day, hour, minute, second)
+                    try:
+                        year = int(input("Please type the lower bound year: "))
+                        month = int(input("Please type the lower bound month: "))
+                        day = int(input("Please type the lower bound day: "))
+                        hour = int(input("Please type the lower bound hour: "))
+                        minute = int(input("Please type the lower bound minute: "))
+                        second = int(input("Please type the lower bound second: "))
+                        lower_bound = dt.datetime(year, month, day, hour, minute, second)
+                        year = int(input("Please type the upper bound year: "))
+                        month = int(input("Please type the upper bound month: "))
+                        day = int(input("Please type the upper bound day: "))
+                        hour = int(input("Please type the upper bound hour: "))
+                        minute = int(input("Please type the upper bound minute: "))
+                        second = int(input("Please type the upper bound second: "))
+                        upper_bound = dt.datetime(year, month, day, hour, minute, second)
+                    except:
+                        print("You have given the wrong data! Returning to main menu...")
+                        continue
                     if dataType == "temperature":
                         sql = "SELECT temperatura, tiempoRegistro FROM temperatura NATURAL JOIN biometrico WHERE username = %s AND tiempoRegistro BETWEEN %s AND %s"
                         visualize(database(sql, contact.username, lower_bound, upper_bound), dataType, "Registered " + dataType + " of " + contact.name
@@ -378,7 +382,11 @@ def main():
             print("Which device will you select?")
             for i, device in enumerate(devices):
                 print(str(i) + " - " + str(device.id))
-            selection = int(input())
+            try:
+                selection = int(input())
+            except:
+                print("You have typed an invalid input! Returning to main menu...")
+                continue
             for sensor in devices[selection].sensors:
                 if sensor.type == "oxim-fc":
                     oxim_id = sensor.model + "-" + str(sensor.id)
@@ -438,7 +446,11 @@ def main():
             while True:
                 sensor_adder = input("Would you like to add a sensor? Type\"yes\" to add, anything else to stop adding.\n")
                 if sensor_adder.lower() == "yes":
-                    sensor_id = int(input("What's the sensor id?"))
+                    try:
+                        sensor_id = int(input("What's the sensor id?"))
+                    except:
+                        print("You have given invalid data! Returning to main menu...")
+                        break
                     sensor_model = input("What's the sensor model?")
                     sensor_type = input("Please type the type of data your sensor gives as your manual indicates:")
                     sensors.append(new_device.Sensor(sensor_id, sensor_model, sensor_type))
